@@ -1,0 +1,11 @@
+package org.example.hackathon_de04.repository;
+
+import org.example.hackathon_de04.model.entity.PitchType;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface PitchTypeRepository extends JpaRepository<PitchType, Long> {
+
+    java.util.List<PitchType> findByNameContainingIgnoreCase(String name);
+}
